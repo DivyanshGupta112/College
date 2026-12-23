@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Location Finder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <div class="brand-mark" aria-hidden="true">C</div>
+            <div class="brand-text">
+                <h1>College Location Finder</h1>
+                <p>Find your way around campus</p>
+            </div>
+            <nav class="topnav" aria-label="Page sections">
+                <a href="#map">Map</a>
+                <a href="#directory">Directory</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="intro">
+            <p class="eyebrow">CAMPUS DIRECTORY</p>
+            <h2>Where do you want to go?</h2>
+            <p class="intro-text">Search for a department, office or facility in your college.</p>
+
+            <form id="searchForm" class="search-form" role="search">
+                <div class="search-field">
+                    <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/>
+                        <path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                    </svg>
+                    <input id="searchInput" type="search"
+                           placeholder="Try Hostel, Parking, Block A..."
+                           aria-label="Search college locations"
+                           autocomplete="off">
+                </div>
+                <button type="submit">Search</button>
+            </form>
+
+            <div class="quick-row">
+                <span class="quick-label">Popular:</span>
+                <div class="chips" id="quickChips">
+                    <button type="button" class="chip" data-query="Hostel">Hostel</button>
+                    <button type="button" class="chip" data-query="Parking">Parking</button>
+                    <button type="button" class="chip" data-query="Sports Complex">Sports Complex</button>
+                    <button type="button" class="chip" data-query="Admin">Admin &amp; Pharmacy</button>
+                    <button type="button" class="chip" data-query="TCS ION">TCS ION</button>
+                </div>
+                <button id="showAllButton" class="text-button" type="button">Show all locations</button>
+            </div>
+        </section>
+
+        <section class="map-section" id="map">
+            <div class="map-heading">
+                <p class="eyebrow">CAMPUS OVERVIEW</p>
+                <h2>College Map</h2>
+                <p>Overview of the campus buildings and facilities.</p>
+            </div>
+
+            <div class="map-frame" id="mapFrame">
+                <div class="map-toolbar" role="toolbar" aria-label="Map controls">
+                    <button type="button" class="map-btn" id="zoomIn" aria-label="Zoom in" title="Zoom in">+</button>
+                    <button type="button" class="map-btn" id="zoomOut" aria-label="Zoom out" title="Zoom out">&minus;</button>
+                    <button type="button" class="map-btn map-btn-reset" id="zoomReset" aria-label="Reset view" title="Reset view">Reset</button>
+                </div>
+                <div class="map-viewport" id="mapViewport">
+                    <div class="map-stage" id="mapStage">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1456 816" role="img" aria-label="Map of the college campus" font-family="Arial, Helvetica, sans-serif" font-weight="bold" fill="#000">
+  <title>Campus Map</title>
+  <defs>
+    <g id="tree">
+      <circle r="19" fill="#3f9a12" stroke="#2c6e0b" stroke-width="2"/>
+      <circle cx="-6" cy="-6" r="9" fill="#62c21f"/>
+      <circle cx="7" cy="4" r="8" fill="#52b018"/>
+    </g>
+  </defs>
+
+  <rect width="1456" height="816" fill="#ffffff"/>
+
+  <g>
+    <!-- ===== GROUND (green) ===== -->
+    <g fill="#5fd110" stroke="#111" stroke-width="3">
+      <rect x="148" y="57" width="1240" height="153"/>
+      <rect x="148" y="210" width="452" height="75"/>
+      <rect x="148" y="305" width="452" height="100"/>
+      <rect x="632" y="240" width="563" height="150" stroke="none"/>
+      <rect x="632" y="405" width="563" height="200" stroke="#111"/>
+      <rect x="1225" y="378" width="163" height="127"/>
+    </g>
+
+    <!-- ===== ROADS (grey) ===== -->
+    <g fill="#d3d3d3">
+      <rect x="598" y="210" width="790" height="30"/>
+      <rect x="598" y="210" width="34" height="510"/>
+      <rect x="148" y="283" width="452" height="22"/>
+      <rect x="455" y="678" width="767" height="40"/>
+      <rect x="1195" y="210" width="30" height="508"/>
+      <rect x="1222" y="350" width="166" height="28"/>
+      <rect x="630" y="390" width="565" height="15"/>
+      <rect x="630" y="300" width="160" height="105"/>
+      <rect x="1100" y="300" width="95" height="100"/>
+      <rect x="893" y="240" width="15" height="150"/>
+      <rect x="1007" y="240" width="15" height="150"/>
+      <rect x="883" y="497" width="30" height="108"/>
+      <rect x="997" y="497" width="30" height="108"/>
+      <rect x="1125" y="615" width="40" height="63"/>
+      <rect x="1165" y="630" width="57" height="48"/>
+      <rect x="1195" y="430" width="45" height="40"/>
+      <rect x="1285" y="347" width="40" height="46"/>
+    </g>
+
+    <!-- ===== CRICKET GROUND ===== -->
+    <ellipse cx="330" cy="152" rx="100" ry="62" fill="none" stroke="#fff" stroke-width="5"/>
+    <rect x="265" y="142" width="128" height="21" fill="#d9c08e"/>
+    <path d="M280 142v21M377 142v21" stroke="#fff" stroke-width="3"/>
+    <text x="330" y="233" font-size="15" text-anchor="middle">Cricket</text>
+    <text x="330" y="256" font-size="15" text-anchor="middle">Ground</text>
+
+    <!-- ===== SPORTS ===== -->
+    <rect x="316" y="305" width="136" height="100" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="388" y="349" font-size="15" text-anchor="middle">Sports</text>
+    <text x="388" y="371" font-size="15" text-anchor="middle">Complex</text>
+
+    <rect x="155" y="352" width="76" height="48" fill="#fff" stroke="#123" stroke-width="2"/>
+    <text x="192" y="375" font-size="13" text-anchor="middle">Tennis</text>
+    <text x="192" y="394" font-size="13" text-anchor="middle">Court</text>
+    <rect x="236" y="352" width="78" height="50" fill="#fff" stroke="#123" stroke-width="2"/>
+    <text x="275" y="375" font-size="13" text-anchor="middle">Basketball</text>
+    <text x="275" y="395" font-size="13" text-anchor="middle">Court</text>
+
+    <!-- ===== VIMS ===== -->
+    <rect x="498" y="100" width="89" height="180" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="544" y="183" font-size="15" text-anchor="middle">VIMS</text>
+
+    <!-- ===== FOREST ===== -->
+    <text x="756" y="136" font-size="15" text-anchor="middle">Forest Area</text>
+
+    <!-- ===== HOSTEL ===== -->
+    <path d="M948 98H1032L1066 140L1022 200H948Z" fill="#fff" stroke="#111" stroke-width="3"/>
+    <path d="M985 134L1032 140L985 170Z" fill="#5fd110" stroke="#111" stroke-width="2"/>
+    <text x="990" y="115" font-size="15" text-anchor="middle">Hostel</text>
+
+    <!-- ===== TCS ION ===== -->
+    <path d="M1200 103H1245V148H1308V103H1352V193H1200Z" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="1274" y="127" font-size="15" text-anchor="middle">TCS ION</text>
+
+    <!-- ===== BIG AUDI ===== -->
+    <rect x="1225" y="243" width="143" height="104" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="1296" y="299" font-size="15" text-anchor="middle">Big Audi</text>
+
+    <!-- ===== ADMIN & PHARMACY ===== -->
+    <rect x="1240" y="393" width="128" height="82" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="1310" y="415" font-size="15" text-anchor="middle">Admin.</text>
+    <text x="1310" y="439" font-size="15" text-anchor="middle">&amp;</text>
+    <text x="1310" y="461" font-size="15" text-anchor="middle">Pharmacy</text>
+
+    <!-- ===== WORKSHOPS ===== -->
+    <rect x="500" y="322" width="97" height="46" fill="#fff" stroke="#111" stroke-width="2"/>
+    <text x="548" y="351" font-size="15" text-anchor="middle">Workshop A</text>
+
+    <g fill="#fff" stroke="#123" stroke-width="2">
+      <rect x="703" y="300" width="52" height="25"/>
+      <rect x="703" y="327" width="72" height="28"/>
+      <rect x="703" y="362" width="72" height="22"/>
+    </g>
+    <text x="739" y="378" font-size="11" text-anchor="middle">Workshop B</text>
+
+    <!-- small buildings east -->
+    <g fill="#fff" stroke="#123" stroke-width="2">
+      <rect x="1168" y="243" width="25" height="26"/>
+      <rect x="1168" y="274" width="25" height="26"/>
+      <rect x="1112" y="305" width="56" height="23"/>
+      <rect x="1112" y="330" width="82" height="26"/>
+      <rect x="1160" y="367" width="32" height="20"/>
+    </g>
+    <text x="1182" y="397" font-size="11" text-anchor="middle">Stationary</text>
+
+    <!-- ===== PARKING ===== -->
+    <rect x="453" y="407" width="144" height="268" fill="#fff" stroke="#111" stroke-width="3"/>
+    <text x="523" y="523" font-size="20" text-anchor="middle">Parking</text>
+
+    <!-- ===== CENTRAL BUILDING (A / Central / B block) ===== -->
+    <path d="M705 415H1186Q1192 415 1192 422V588L1182 592L1085 485H1060L1055 497H855L850 485H820L730 592L705 588Z" fill="#fff" stroke="#111" stroke-width="3"/>
+    <path d="M758 458H812L760 512Z" fill="#5fd110" stroke="#111" stroke-width="2"/>
+    <path d="M1095 458H1148V512Z" fill="#5fd110" stroke="#111" stroke-width="2"/>
+    <text x="777" y="443" font-size="15" text-anchor="middle">B-Block</text>
+    <text x="957" y="440" font-size="15" text-anchor="middle">Central</text>
+    <text x="957" y="464" font-size="15" text-anchor="middle">Block</text>
+    <text x="1133" y="443" font-size="15" text-anchor="middle">A-Block</text>
+
+    <!-- ===== TREE STRIP ===== -->
+    <rect x="637" y="635" width="488" height="42" fill="#5fd110" stroke="#111" stroke-width="3"/>
+    <use href="#tree" x="660" y="657"/><use href="#tree" x="722" y="657"/>
+    <use href="#tree" x="785" y="657"/><use href="#tree" x="848" y="657"/>
+    <use href="#tree" x="912" y="657"/><use href="#tree" x="975" y="657"/>
+    <use href="#tree" x="1038" y="657"/><use href="#tree" x="1093" y="657"/>
+
+    <!-- scattered trees -->
+    <use href="#tree" x="1075" y="82"/><use href="#tree" x="1178" y="80"/>
+    <use href="#tree" x="1358" y="78"/><use href="#tree" x="1078" y="182"/>
+    <use href="#tree" x="1370" y="183"/>
+
+    <!-- ===== GATES ===== -->
+    <text x="616" y="702" font-size="15" text-anchor="middle">Gate 2</text>
+    <text x="1145" y="696" font-size="15" text-anchor="middle">Gate 1</text>
+  </g>
+</svg>
+
+                    </div>
+                </div>
+                <p class="map-hint">Drag to move &middot; pinch, buttons or Ctrl + scroll to zoom &middot; double-click to zoom in</p>
+            </div>
+        </section>
+
+        <section class="results-section" id="directory">
+            <div class="results-heading">
+                <div>
+                    <p class="eyebrow">DIRECTORY</p>
+                    <h2>Campus locations</h2>
+                </div>
+                <span id="resultCount" class="result-count">Loading...</span>
+            </div>
+
+            <p id="statusMessage" class="status-message" role="status">Loading locations...</p>
+            <div id="locationList" class="location-grid"></div>
+        </section>
+    </main>
+
+    <footer>College Location Finder &middot; Minor Project</footer>
+
+    <script src="ui.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
